@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-background: #060605;
+  --color-black: #000000;
+  --color-charcoal: #11120F;
+  --color-surface: #616C4F;
+  --color-surface-light: #79835E;
+  --color-surface-dark: #535531;
+  --color-olive-muted: #898D74;
+  --color-accent: #EDEF0D;
+  --color-accent-soft: #AFE728;
+  --color-text: #F8F8F2;
+  --color-text-muted: #C7CBB8;
+  --color-border-accent: #EDEF0D;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-inter), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Focus ring utility */
+.focus-ring:focus-visible {
+  outline: 2px solid #EDEF0D;
+  outline-offset: 3px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #060605;
+}
+::-webkit-scrollbar-thumb {
+  background: #535531;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #616C4F;
+}
+
+/* Prose styles for project content */
+.prose-portfolio {
+  color: #C7CBB8;
+  line-height: 1.75;
+}
+.prose-portfolio h1,
+.prose-portfolio h2,
+.prose-portfolio h3,
+.prose-portfolio h4 {
+  color: #F8F8F2;
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-weight: 700;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+.prose-portfolio p {
+  margin-bottom: 1em;
+}
+.prose-portfolio a {
+  color: #EDEF0D;
+  text-decoration: underline;
+}
+.prose-portfolio code {
+  background: #11120F;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.875em;
+}
+.prose-portfolio pre {
+  background: #11120F;
+  padding: 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin-bottom: 1em;
+}
+.prose-portfolio ul,
+.prose-portfolio ol {
+  padding-left: 1.5em;
+  margin-bottom: 1em;
+}
+.prose-portfolio li {
+  margin-bottom: 0.25em;
+}

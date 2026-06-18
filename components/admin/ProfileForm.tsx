@@ -1,0 +1,163 @@
+"use client";
+
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useState } from "react";
+import { profileSchema, type ProfileFormValues } from "@/lib/validators/profile";
+import { createClient } from "@/lib/supabase/client";
+import { Input } from "@/components/ui/Input";
+import { Textarea } from "@/components/ui/Textarea";
+import { Button } from "@/components/ui/Button";
+import type { Profile } from "@/types/portfolio";
+
+interface ProfileFormProps {
+  profile: Profile | null;
+}
+
+export function ProfileForm({ profile }: ProfileFormProps) {
+  const [saving, setSaving] = useState(false);
+  const [success, setSuccess] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<ProfileFormValues>({
+    resolver: zodResolver(profileSchema),
+    defaultValues: {
+      display_name: profile?.display_name ?? "",
+      headline: profile?.headline ?? "",
+      short_bio: profile?.short_bio ?? "",
+      full_bio: profile?.full_bio ?? "",
+      profile_image_url: profile?.profile_image_url ?? "",
+      avatar_image_url: profile?.avatar_image_url ?? "",
+      resume_url: profile?.resume_url ?? "",
+      email: profile?.email ?? "",
+      phone: profile?.phone ?? "",
+      location: profile?.location ?? "",
+    },
+  });
+
+  async function onSubmit(values: ProfileFormValues) {
+    setSaving(true);
+    setSuccess(false);
+    setServerError(null);
+    const supabase = createClient();
+
+    const payload = {
+      ...values,
+      updated_at: new Date().toISOString(),
+    };
+
+    let error;
+    if (profile?.id) {
+      ({ error } = await supabase.from("profiles").update(payload).eq("id", profile.id));
+    } else {
+      const { data: { user } } = await supabase.auth.getUser();
+      ({ error } = await supabase.from("profiles").insert({ ...payload, user_id: user?.id ?? null }));
+    }
+
+    setSaving(false);
+    if (error) {
+      setServerError(error.message);
+    } else {
+      setSuccess(true);
+    }
+  }
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5">
+      <Input
+        id="display_name"
+        label="Display Name *"
+        placeholder="Ciann Renel Cazar"
+        error={errors.display_name?.message}
+        {...register("display_name")}
+      />
+      <Input
+        id="headline"
+        label="Headline"
+        placeholder="UI/UX Designer & Web Developer"
+        error={errors.headline?.message}
+        {...register("headline")}
+      />
+      <Textarea
+        id="short_bio"
+        label="Short Bio"
+        placeholder="A short intro shown on the homepage..."
+        rows={3}
+        error={errors.short_bio?.message}
+        {...register("short_bio")}
+      />
+      <Textarea
+        id="full_bio"
+        label="Full Bio"
+        placeholder="Longer bio for the about page..."
+        rows={6}
+        error={errors.full_bio?.message}
+        {...register("full_bio")}
+      />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <Input
+          id="email"
+          type="email"
+          label="Email"
+          placeholder="hello@example.com"
+          error={errors.email?.message}
+          {...register("email")}
+        />
+        <Input
+          id="phone"
+          label="Phone"
+          placeholder="+63 9xx xxx xxxx"
+          error={errors.phone?.message}
+          {...register("phone")}
+        />
+      </div>
+      <Input
+        id="location"
+        label="Location"
+        placeholder="Philippines"
+        error={errors.location?.message}
+        {...register("location")}
+      />
+      <Input
+        id="profile_image_url"
+        label="Profile Image URL"
+        placeholder="https://..."
+        helpText="URL from Supabase Storage or external source"
+        error={errors.profile_image_url?.message}
+        {...register("profile_image_url")}
+      />
+      <Input
+        id="avatar_image_url"
+        label="Avatar / Cartoon Image URL"
+        placeholder="https://..."
+        helpText="The cartoon head illustration from Figma"
+        error={errors.avatar_image_url?.message}
+        {...register("avatar_image_url")}
+      />
+      <Input
+        id="resume_url"
+        label="Resume URL"
+        placeholder="https://..."
+        error={errors.resume_url?.message}
+        {...register("resume_url")}
+      />
+
+      {serverError && (
+        <p className="rounded-lg bg-red-500/10 px-3 py-2 text-xs text-red-400">{serverError}</p>
+      )}
+      {success && (
+        <p className="rounded-lg bg-portfolio-accent/10 px-3 py-2 text-xs text-portfolio-accent">
+          Profile saved successfully.
+        </p>
+      )}
+
+      <Button type="submit" variant="primary" disabled={saving}>
+        {saving ? "Saving…" : "Save Profile"}
+      </Button>
+    </form>
+  );
+}

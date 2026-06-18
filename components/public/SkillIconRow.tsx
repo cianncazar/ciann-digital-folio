@@ -1,0 +1,40 @@
+import Image from "next/image";
+import type { Skill } from "@/types/portfolio";
+
+interface SkillIconRowProps {
+  skills: Skill[];
+}
+
+export function SkillIconRow({ skills }: SkillIconRowProps) {
+  if (skills.length === 0) return null;
+
+  return (
+    <div className="flex flex-wrap items-center gap-2" role="list" aria-label="Skills and tools">
+      {skills.map((skill) => (
+        <div
+          key={skill.id}
+          role="listitem"
+          title={skill.name}
+          className="group flex h-10 w-10 items-center justify-center rounded-xl bg-portfolio-charcoal p-1.5 transition-transform hover:scale-110"
+        >
+          {skill.icon_url ? (
+            <Image
+              src={skill.icon_url}
+              alt={skill.name}
+              width={28}
+              height={28}
+              className="h-7 w-7 object-contain"
+            />
+          ) : (
+            <span
+              className="text-xs font-bold leading-none"
+              style={{ color: skill.color_hex ?? "#898D74" }}
+            >
+              {skill.name.slice(0, 2).toUpperCase()}
+            </span>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
