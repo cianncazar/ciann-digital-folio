@@ -8,6 +8,7 @@ import { createClient } from "@/lib/supabase/client";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { Button } from "@/components/ui/Button";
+import { ImageUploader } from "@/components/admin/ImageUploader";
 import type { Profile } from "@/types/portfolio";
 
 interface ProfileFormProps {
@@ -22,6 +23,8 @@ export function ProfileForm({ profile }: ProfileFormProps) {
   const {
     register,
     handleSubmit,
+    watch,
+    setValue,
     formState: { errors },
   } = useForm<ProfileFormValues>({
     resolver: zodResolver(profileSchema),
@@ -122,21 +125,21 @@ export function ProfileForm({ profile }: ProfileFormProps) {
         error={errors.location?.message}
         {...register("location")}
       />
-      <Input
-        id="profile_image_url"
-        label="Profile Image URL"
-        placeholder="https://..."
-        helpText="URL from Supabase Storage or external source"
+      <ImageUploader
+        label="Profile Photo"
+        value={watch("profile_image_url") ?? ""}
+        onChange={(url) => setValue("profile_image_url", url, { shouldValidate: true })}
+        storagePath="profile"
+        helpText="Your main profile photo shown on the hero card."
         error={errors.profile_image_url?.message}
-        {...register("profile_image_url")}
       />
-      <Input
-        id="avatar_image_url"
-        label="Avatar / Cartoon Image URL"
-        placeholder="https://..."
-        helpText="The cartoon head illustration from Figma"
+      <ImageUploader
+        label="Avatar / Cartoon Image"
+        value={watch("avatar_image_url") ?? ""}
+        onChange={(url) => setValue("avatar_image_url", url, { shouldValidate: true })}
+        storagePath="profile"
+        helpText="The cartoon head illustration from Figma."
         error={errors.avatar_image_url?.message}
-        {...register("avatar_image_url")}
       />
       <Input
         id="resume_url"

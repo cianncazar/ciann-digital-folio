@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { Select } from "@/components/ui/Select";
 import { Button } from "@/components/ui/Button";
+import { ImageUploader } from "@/components/admin/ImageUploader";
 import type { Project, Category } from "@/types/portfolio";
 
 interface ProjectFormProps {
@@ -197,12 +198,19 @@ export function ProjectForm({ project, categories }: ProjectFormProps) {
         onChange={(e) => setToolsInput(e.target.value)}
       />
 
-      <Input
-        id="cover_image_url"
-        label="Cover Image URL"
-        placeholder="https://..."
-        error={errors.cover_image_url?.message}
-        {...register("cover_image_url")}
+      <Controller
+        name="cover_image_url"
+        control={control}
+        render={({ field }) => (
+          <ImageUploader
+            label="Cover Image"
+            value={field.value ?? ""}
+            onChange={field.onChange}
+            storagePath="projects"
+            helpText="Recommended aspect ratio 16:10 or 4:3."
+            error={errors.cover_image_url?.message}
+          />
+        )}
       />
 
       {/* External links */}
