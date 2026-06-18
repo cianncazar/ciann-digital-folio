@@ -3,8 +3,10 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { profileSchema, type ProfileFormValues } from "@/lib/validators/profile";
 import { createClient } from "@/lib/supabase/client";
+import { revalidatePublicPages } from "@/app/admin/actions";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { Button } from "@/components/ui/Button";
@@ -16,6 +18,7 @@ interface ProfileFormProps {
 }
 
 export function ProfileForm({ profile }: ProfileFormProps) {
+  const router = useRouter();
   const [saving, setSaving] = useState(false);
   const [success, setSuccess] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
@@ -65,6 +68,8 @@ export function ProfileForm({ profile }: ProfileFormProps) {
     if (error) {
       setServerError(error.message);
     } else {
+      await revalidatePublicPages();
+      router.refresh();
       setSuccess(true);
     }
   }

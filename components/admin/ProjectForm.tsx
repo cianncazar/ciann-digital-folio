@@ -4,6 +4,7 @@ import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { revalidatePublicPages } from "@/app/admin/actions";
 import { projectSchema, type ProjectFormValues } from "@/lib/validators/project";
 import { generateSlug } from "@/lib/utils";
 import { createClient } from "@/lib/supabase/client";
@@ -92,6 +93,7 @@ export function ProjectForm({ project, categories }: ProjectFormProps) {
     if (error) {
       setServerError(error.message);
     } else {
+      await revalidatePublicPages();
       router.push("/admin/projects");
       router.refresh();
     }
