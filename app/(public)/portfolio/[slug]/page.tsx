@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
+
+export const dynamic = "force-dynamic";
 import { SectionShell } from "@/components/public/SectionShell";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";

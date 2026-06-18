@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { createClient } from "@/lib/supabase/server";
+
+export const dynamic = "force-dynamic";
 import { CategoryTabs } from "@/components/public/CategoryTabs";
 import { ProjectGrid } from "@/components/public/ProjectGrid";
 import { SectionShell } from "@/components/public/SectionShell";

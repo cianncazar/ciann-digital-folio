@@ -6,6 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { skillSchema, type SkillFormValues } from "@/lib/validators/skill";
 import { createClient } from "@/lib/supabase/client";
+import { revalidatePublicPages } from "@/app/admin/actions";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { Button } from "@/components/ui/Button";
@@ -49,6 +50,7 @@ export function SkillManager({ skills }: SkillManagerProps) {
     } else {
       reset();
       setEditingId(null);
+      await revalidatePublicPages();
       router.refresh();
     }
   }
@@ -67,6 +69,7 @@ export function SkillManager({ skills }: SkillManagerProps) {
     if (!confirm(`Delete skill "${name}"?`)) return;
     const supabase = createClient();
     await supabase.from("skills").delete().eq("id", id);
+    await revalidatePublicPages();
     router.refresh();
   }
 

@@ -3,6 +3,8 @@ import { createClient } from "@/lib/supabase/server";
 import { ContactSection } from "@/components/public/ContactSection";
 import { SectionShell } from "@/components/public/SectionShell";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Contact",
   description: "Get in touch with Ciann Renel Cazar for collaborations, freelance work, or just to say hello.",

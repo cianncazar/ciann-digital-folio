@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { revalidatePublicPages } from "@/app/admin/actions";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import type { SocialLink } from "@/types/portfolio";
@@ -56,6 +57,7 @@ export function SocialLinksManager({ socialLinks }: SocialLinksManagerProps) {
     } else {
       setForm(empty);
       setEditingId(null);
+      await revalidatePublicPages();
       router.refresh();
     }
   }
@@ -69,12 +71,14 @@ export function SocialLinksManager({ socialLinks }: SocialLinksManagerProps) {
     if (!confirm(`Delete link "${label}"?`)) return;
     const supabase = createClient();
     await supabase.from("social_links").delete().eq("id", id);
+    await revalidatePublicPages();
     router.refresh();
   }
 
   async function toggleVisible(sl: SocialLink) {
     const supabase = createClient();
     await supabase.from("social_links").update({ is_visible: !sl.is_visible }).eq("id", sl.id);
+    await revalidatePublicPages();
     router.refresh();
   }
 

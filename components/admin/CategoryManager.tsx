@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { categorySchema, type CategoryFormValues } from "@/lib/validators/category";
 import { generateSlug } from "@/lib/utils";
 import { createClient } from "@/lib/supabase/client";
+import { revalidatePublicPages } from "@/app/admin/actions";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
@@ -54,6 +55,7 @@ export function CategoryManager({ categories }: CategoryManagerProps) {
     } else {
       reset();
       setEditingId(null);
+      await revalidatePublicPages();
       router.refresh();
     }
   }
@@ -71,6 +73,7 @@ export function CategoryManager({ categories }: CategoryManagerProps) {
     if (!confirm(`Delete category "${name}"?`)) return;
     const supabase = createClient();
     await supabase.from("categories").delete().eq("id", id);
+    await revalidatePublicPages();
     router.refresh();
   }
 
