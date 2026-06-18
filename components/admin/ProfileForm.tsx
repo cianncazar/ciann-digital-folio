@@ -56,22 +56,40 @@ export function ProfileForm({ profile }: ProfileFormProps) {
       updated_at: new Date().toISOString(),
     };
 
-    let error;
     if (profile?.id) {
-      ({ error } = await supabase.from("profiles").update(payload).eq("id", profile.id));
+      const { data: updated, error } = await supabase
+        .from("profiles")
+        .update(payload)
+        .eq("id", profile.id)
+        .select("id");
+
+      setSaving(false);
+      if (error) {
+        setServerError(error.message);
+        return;
+      }
+      if (!updated?.length) {
+        setServerError(
+          "Save blocked by a database permission rule. Run supabase/fix-profiles-rls.sql in your Supabase SQL Editor to fix it."
+        );
+        return;
+      }
     } else {
       const { data: { user } } = await supabase.auth.getUser();
-      ({ error } = await supabase.from("profiles").insert({ ...payload, user_id: user?.id ?? null }));
+      const { error } = await supabase
+        .from("profiles")
+        .insert({ ...payload, user_id: user?.id ?? null });
+
+      setSaving(false);
+      if (error) {
+        setServerError(error.message);
+        return;
+      }
     }
 
-    setSaving(false);
-    if (error) {
-      setServerError(error.message);
-    } else {
-      await revalidatePublicPages();
-      router.refresh();
-      setSuccess(true);
-    }
+    await revalidatePublicPages();
+    router.refresh();
+    setSuccess(true);
   }
 
   return (

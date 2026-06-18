@@ -9,6 +9,8 @@ interface HeroProfileCardProps {
 }
 
 export function HeroProfileCard({ profile, categories }: HeroProfileCardProps) {
+  const displayImage = profile.profile_image_url || profile.avatar_image_url;
+
   return (
     <section
       className="rounded-2xl border border-portfolio-accent/18 bg-portfolio-surface p-6 shadow-2xl md:p-10"
@@ -26,9 +28,9 @@ export function HeroProfileCard({ profile, categories }: HeroProfileCardProps) {
               border: "2px solid #EDEF0D",
             }}
           >
-            {profile.profile_image_url ? (
+            {displayImage ? (
               <Image
-                src={profile.profile_image_url}
+                src={displayImage}
                 alt={`Profile photo of ${profile.display_name}`}
                 fill
                 className="object-cover"
@@ -36,7 +38,6 @@ export function HeroProfileCard({ profile, categories }: HeroProfileCardProps) {
                 priority
               />
             ) : (
-              /* TODO: Replace with actual profile photo once uploaded */
               <div className="flex h-full w-full items-end justify-center bg-gradient-to-b from-portfolio-surfaceDark to-portfolio-charcoal pb-6">
                 <span className="font-heading text-4xl font-black text-portfolio-accent/30">CR</span>
               </div>

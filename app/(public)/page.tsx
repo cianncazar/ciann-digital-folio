@@ -1,4 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
+
+export const dynamic = "force-dynamic";
 import { HeroProfileCard } from "@/components/public/HeroProfileCard";
 import { SkillIconRow } from "@/components/public/SkillIconRow";
 import { ProjectCard } from "@/components/public/ProjectCard";
