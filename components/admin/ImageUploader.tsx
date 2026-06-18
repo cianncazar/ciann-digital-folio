@@ -2,7 +2,6 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 
 interface ImageUploaderProps {
@@ -43,25 +42,28 @@ export function ImageUploader({
     setUploading(true);
     setUploadError(null);
 
-    const ext = file.name.split(".").pop()?.toLowerCase() ?? "jpg";
-    const filename = `${storagePath}/${Date.now()}.${ext}`;
-    const supabase = createClient();
+    const body = new FormData();
+    body.append("file", file);
+    body.append("storagePath", storagePath);
 
-    const { error: uploadErr } = await supabase.storage
-      .from("portfolio-public")
-      .upload(filename, file, { upsert: true, contentType: file.type });
-
-    if (uploadErr) {
-      setUploadError(uploadErr.message);
+    let res: Response;
+    try {
+      res = await fetch("/api/admin/upload", { method: "POST", body });
+    } catch {
+      setUploadError("Network error — could not reach the upload endpoint.");
       setUploading(false);
       return;
     }
 
-    // Build the public URL explicitly — avoids any SDK version quirks
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!.replace(/\/$/, "");
-    const publicUrl = `${supabaseUrl}/storage/v1/object/public/portfolio-public/${filename}`;
+    const json = await res.json().catch(() => ({ error: "Invalid server response." }));
 
-    onChange(publicUrl);
+    if (!res.ok) {
+      setUploadError(json.error ?? `Upload failed (${res.status}).`);
+      setUploading(false);
+      return;
+    }
+
+    onChange(json.url as string);
     setUploading(false);
   }
 
