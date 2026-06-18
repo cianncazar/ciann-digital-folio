@@ -57,11 +57,11 @@ export function ImageUploader({
       return;
     }
 
-    const { data } = supabase.storage
-      .from("portfolio-public")
-      .getPublicUrl(filename);
+    // Build the public URL explicitly — avoids any SDK version quirks
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!.replace(/\/$/, "");
+    const publicUrl = `${supabaseUrl}/storage/v1/object/public/portfolio-public/${filename}`;
 
-    onChange(data.publicUrl);
+    onChange(publicUrl);
     setUploading(false);
   }
 
