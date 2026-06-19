@@ -9,6 +9,7 @@ import { createClient } from "@/lib/supabase/client";
 import { revalidatePublicPages } from "@/app/admin/actions";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
+import { ImageUploader } from "@/components/admin/ImageUploader";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { SKILL_TYPES } from "@/lib/constants";
@@ -26,7 +27,7 @@ export function SkillManager({ skills }: SkillManagerProps) {
   const [serverError, setServerError] = useState<string | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
 
-  const { register, handleSubmit, setValue, reset, formState: { errors } } =
+  const { register, handleSubmit, watch, setValue, reset, formState: { errors } } =
     useForm<SkillFormValues>({
       resolver: zodResolver(skillSchema),
       defaultValues: { name: "", type: "tool", icon_url: "", color_hex: "", sort_order: 0, is_visible: true },
@@ -123,22 +124,36 @@ export function SkillManager({ skills }: SkillManagerProps) {
               {...register("type")}
             />
           </div>
-          <Input
-            id="skill_icon_url"
-            label="Icon URL"
-            placeholder="https://..."
-            helpText="URL of the icon image (SVG or PNG)"
+          <ImageUploader
+            label="Icon Image"
+            value={watch("icon_url") ?? ""}
+            onChange={(url) => setValue("icon_url", url, { shouldValidate: true })}
+            storagePath="skills"
+            helpText="SVG or PNG icon displayed next to the skill name."
             error={errors.icon_url?.message}
-            {...register("icon_url")}
           />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <Input
-              id="skill_color"
-              label="Color Hex"
-              placeholder="#EDEF0D"
-              error={errors.color_hex?.message}
-              {...register("color_hex")}
-            />
+            <div className="flex flex-col gap-1.5">
+              <span className="text-sm font-semibold text-portfolio-text">Color</span>
+              <label className="flex w-fit cursor-pointer items-center gap-3 rounded-xl border border-portfolio-accent/20 bg-portfolio-background px-3 py-2 transition-colors hover:border-portfolio-accent/50">
+                <div
+                  className="h-6 w-6 flex-shrink-0 rounded-md border border-white/10"
+                  style={{ backgroundColor: watch("color_hex") || "#cccccc" }}
+                />
+                <span className="font-mono text-sm text-portfolio-text">
+                  {watch("color_hex") || "Pick a color"}
+                </span>
+                <input
+                  type="color"
+                  value={watch("color_hex") || "#cccccc"}
+                  onChange={(e) => setValue("color_hex", e.target.value, { shouldValidate: true })}
+                  className="sr-only"
+                />
+              </label>
+              {errors.color_hex?.message && (
+                <p className="text-xs text-red-400">{errors.color_hex.message}</p>
+              )}
+            </div>
             <Input
               id="skill_sort_order"
               type="number"
