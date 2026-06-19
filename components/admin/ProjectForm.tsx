@@ -13,18 +13,27 @@ import { Textarea } from "@/components/ui/Textarea";
 import { Select } from "@/components/ui/Select";
 import { Button } from "@/components/ui/Button";
 import { ImageUploader } from "@/components/admin/ImageUploader";
+import { GalleryUploader, type GalleryItem } from "@/components/admin/GalleryUploader";
 import type { Project, Category } from "@/types/portfolio";
 
 interface ProjectFormProps {
   project?: Project | null;
   categories: Category[];
+  initialImages?: { image_url: string; alt_text: string | null; caption: string | null }[];
 }
 
-export function ProjectForm({ project, categories }: ProjectFormProps) {
+export function ProjectForm({ project, categories, initialImages = [] }: ProjectFormProps) {
   const router = useRouter();
   const [saving, setSaving] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const [toolsInput, setToolsInput] = useState(project?.tools?.join(", ") ?? "");
+  const [gallery, setGallery] = useState<GalleryItem[]>(
+    initialImages.map((img) => ({
+      image_url: img.image_url,
+      alt_text: img.alt_text ?? "",
+      caption: img.caption ?? "",
+    }))
+  );
 
   const {
     register,
@@ -82,21 +91,47 @@ export function ProjectForm({ project, categories }: ProjectFormProps) {
       updated_at: new Date().toISOString(),
     };
 
+    let projectId: string | undefined = project?.id;
     let error;
+
     if (project?.id) {
       ({ error } = await supabase.from("projects").update(payload).eq("id", project.id));
     } else {
-      ({ error } = await supabase.from("projects").insert(payload));
+      const { data: inserted, error: insertError } = await supabase
+        .from("projects")
+        .insert(payload)
+        .select("id")
+        .single();
+      error = insertError;
+      projectId = inserted?.id;
+    }
+
+    if (error) {
+      setSaving(false);
+      setServerError(error.message);
+      return;
+    }
+
+    // Sync gallery images: replace all existing with current list
+    if (projectId) {
+      await supabase.from("project_images").delete().eq("project_id", projectId);
+      if (gallery.length > 0) {
+        await supabase.from("project_images").insert(
+          gallery.map((item, i) => ({
+            project_id: projectId,
+            image_url: item.image_url,
+            alt_text: item.alt_text || null,
+            caption: item.caption || null,
+            sort_order: i,
+          }))
+        );
+      }
     }
 
     setSaving(false);
-    if (error) {
-      setServerError(error.message);
-    } else {
-      await revalidatePublicPages();
-      router.push("/admin/projects");
-      router.refresh();
-    }
+    await revalidatePublicPages();
+    router.push("/admin/projects");
+    router.refresh();
   }
 
   async function handleDelete() {
@@ -213,6 +248,12 @@ export function ProjectForm({ project, categories }: ProjectFormProps) {
             error={errors.cover_image_url?.message}
           />
         )}
+      />
+
+      <GalleryUploader
+        label="Gallery Images"
+        items={gallery}
+        onChange={setGallery}
       />
 
       {/* External links */}

@@ -14,9 +14,10 @@ export default async function EditProjectPage({ params }: EditProjectPageProps) 
   const { id } = await params;
   const supabase = await createClient();
 
-  const [{ data: project }, { data: categories }] = await Promise.all([
+  const [{ data: project }, { data: categories }, { data: projectImages }] = await Promise.all([
     supabase.from("projects").select("*").eq("id", id).single(),
     supabase.from("categories").select("*").eq("is_active", true).order("sort_order"),
+    supabase.from("project_images").select("image_url, alt_text, caption").eq("project_id", id).order("sort_order"),
   ]);
 
   if (!project) notFound();
@@ -25,7 +26,7 @@ export default async function EditProjectPage({ params }: EditProjectPageProps) 
     <>
       <AdminHeader title={`Edit: ${project.title}`} />
       <div className="p-6 max-w-3xl">
-        <ProjectForm project={project} categories={categories ?? []} />
+        <ProjectForm project={project} categories={categories ?? []} initialImages={projectImages ?? []} />
       </div>
     </>
   );
