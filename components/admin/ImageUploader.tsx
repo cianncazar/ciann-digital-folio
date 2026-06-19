@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { compressImage } from "@/lib/compress-image";
 
 interface ImageUploaderProps {
   label?: string;
@@ -24,7 +25,8 @@ export function ImageUploader({
   helpText,
   error,
 }: ImageUploaderProps) {
-  const [uploading, setUploading] = useState(false);
+  const [statusText, setStatusText] = useState<string | null>(null);
+  const uploading = statusText !== null;
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [dragOver, setDragOver] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -39,11 +41,13 @@ export function ImageUploader({
       return;
     }
 
-    setUploading(true);
     setUploadError(null);
+    setStatusText("Compressing…");
+    const compressed = await compressImage(file);
 
+    setStatusText("Uploading…");
     const body = new FormData();
-    body.append("file", file);
+    body.append("file", compressed);
     body.append("storagePath", storagePath);
 
     let res: Response;
@@ -51,7 +55,7 @@ export function ImageUploader({
       res = await fetch("/api/admin/upload", { method: "POST", body });
     } catch {
       setUploadError("Network error — could not reach the upload endpoint.");
-      setUploading(false);
+      setStatusText(null);
       return;
     }
 
@@ -59,12 +63,12 @@ export function ImageUploader({
 
     if (!res.ok) {
       setUploadError(json.error ?? `Upload failed (${res.status}).`);
-      setUploading(false);
+      setStatusText(null);
       return;
     }
 
     onChange(json.url as string);
-    setUploading(false);
+    setStatusText(null);
   }
 
   function handleDrop(e: React.DragEvent) {
@@ -114,7 +118,7 @@ export function ImageUploader({
               disabled={uploading}
               className="rounded-lg bg-portfolio-charcoal/85 px-3 py-1.5 text-xs font-bold text-portfolio-text backdrop-blur-sm transition-colors hover:bg-portfolio-surfaceDark disabled:opacity-50"
             >
-              {uploading ? "Uploading…" : "Replace"}
+              {uploading ? statusText : "Replace"}
             </button>
             <button
               type="button"
@@ -149,7 +153,7 @@ export function ImageUploader({
           {uploading ? (
             <>
               <div className="h-7 w-7 animate-spin rounded-full border-2 border-portfolio-accent border-t-transparent" />
-              <p className="text-xs font-semibold text-portfolio-textMuted">Uploading…</p>
+              <p className="text-xs font-semibold text-portfolio-textMuted">{statusText}</p>
             </>
           ) : (
             <>

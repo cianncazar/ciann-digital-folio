@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { compressImage } from "@/lib/compress-image";
 
 export interface GalleryItem {
   image_url: string;
@@ -18,7 +19,8 @@ interface GalleryUploaderProps {
 
 export function GalleryUploader({ label, items, onChange }: GalleryUploaderProps) {
   const inputRef = useRef<HTMLInputElement>(null);
-  const [uploading, setUploading] = useState(false);
+  const [statusText, setStatusText] = useState<string | null>(null);
+  const uploading = statusText !== null;
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [dragOver, setDragOver] = useState(false);
 
@@ -31,11 +33,14 @@ export function GalleryUploader({ label, items, onChange }: GalleryUploaderProps
       setUploadError("Image must be under 5 MB.");
       return;
     }
-    setUploading(true);
-    setUploadError(null);
 
+    setUploadError(null);
+    setStatusText("Compressing…");
+    const compressed = await compressImage(file);
+
+    setStatusText("Uploading…");
     const body = new FormData();
-    body.append("file", file);
+    body.append("file", compressed);
     body.append("storagePath", "projects");
 
     try {
@@ -49,7 +54,7 @@ export function GalleryUploader({ label, items, onChange }: GalleryUploaderProps
     } catch {
       setUploadError("Network error — could not reach the upload endpoint.");
     }
-    setUploading(false);
+    setStatusText(null);
   }
 
   function handleFileInput(e: React.ChangeEvent<HTMLInputElement>) {
@@ -163,7 +168,7 @@ export function GalleryUploader({ label, items, onChange }: GalleryUploaderProps
         {uploading ? (
           <>
             <div className="h-5 w-5 animate-spin rounded-full border-2 border-portfolio-accent border-t-transparent" />
-            <p className="text-xs font-semibold text-portfolio-textMuted">Uploading…</p>
+            <p className="text-xs font-semibold text-portfolio-textMuted">{statusText}</p>
           </>
         ) : (
           <>
