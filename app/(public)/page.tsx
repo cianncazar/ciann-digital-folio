@@ -1,6 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
-
-export const dynamic = "force-dynamic";
+import { createPublicClient } from "@/lib/supabase/public";
 import { HeroProfileCard } from "@/components/public/HeroProfileCard";
 import { SkillIconRow } from "@/components/public/SkillIconRow";
 import { ProjectCard } from "@/components/public/ProjectCard";
@@ -10,11 +8,11 @@ import Link from "next/link";
 import type { ProjectWithCategory } from "@/types/portfolio";
 
 export default async function HomePage() {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
 
   const [{ data: profile }, { data: categories }, { data: skills }, { data: featuredProjects }] =
     await Promise.all([
-      supabase.from("profiles").select("*").single(),
+      supabase.from("profiles").select("*").order("updated_at", { ascending: false }).limit(1).maybeSingle(),
       supabase.from("categories").select("*").eq("is_active", true).order("sort_order"),
       supabase.from("skills").select("*").eq("is_visible", true).order("sort_order"),
       supabase

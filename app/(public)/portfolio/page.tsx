@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { createClient } from "@/lib/supabase/server";
-
-export const dynamic = "force-dynamic";
+import { createPublicClient } from "@/lib/supabase/public";
 import { CategoryTabs } from "@/components/public/CategoryTabs";
 import { ProjectGrid } from "@/components/public/ProjectGrid";
 import { SectionShell } from "@/components/public/SectionShell";
@@ -19,7 +17,7 @@ interface PortfolioPageProps {
 
 export default async function PortfolioPage({ searchParams }: PortfolioPageProps) {
   const { category } = await searchParams;
-  const supabase = await createClient();
+  const supabase = createPublicClient();
 
   const { data: categories } = await supabase
     .from("categories")

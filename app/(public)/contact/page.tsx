@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import { ContactSection } from "@/components/public/ContactSection";
 import { SectionShell } from "@/components/public/SectionShell";
-
-export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -11,10 +9,10 @@ export const metadata: Metadata = {
 };
 
 export default async function ContactPage() {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
 
   const [{ data: profile }, { data: socialLinks }] = await Promise.all([
-    supabase.from("profiles").select("*").single(),
+    supabase.from("profiles").select("*").order("updated_at", { ascending: false }).limit(1).maybeSingle(),
     supabase.from("social_links").select("*").eq("is_visible", true).order("sort_order"),
   ]);
 
