@@ -7,11 +7,11 @@ export const metadata: Metadata = { title: "Edit Profile" };
 
 export default async function AdminProfilePage() {
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
   const { data: profile } = await supabase
     .from("profiles")
     .select("*")
-    .eq("user_id", user?.id ?? "")
+    .order("updated_at", { ascending: false })
+    .limit(1)
     .maybeSingle();
 
   return (

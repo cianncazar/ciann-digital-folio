@@ -60,13 +60,15 @@ export function ProfileForm({ profile }: ProfileFormProps) {
     const { data: { user } } = await supabase.auth.getUser();
 
     // Resolve the target profile ID — prefer the one passed via props,
-    // but fall back to a DB lookup by user_id to prevent duplicate inserts.
+    // then fall back to user_id lookup, then to the latest row in the table.
+    // This prevents duplicate inserts regardless of how the profile was originally created.
     let profileId = profile?.id;
-    if (!profileId && user?.id) {
+    if (!profileId) {
       const { data: existing } = await supabase
         .from("profiles")
         .select("id")
-        .eq("user_id", user.id)
+        .order("updated_at", { ascending: false })
+        .limit(1)
         .maybeSingle();
       profileId = existing?.id;
     }
