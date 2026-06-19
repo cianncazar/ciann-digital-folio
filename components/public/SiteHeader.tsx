@@ -60,6 +60,7 @@ export function SiteHeader({ avatarUrl }: SiteHeaderProps) {
                 width={36}
                 height={36}
                 className="h-full w-full object-cover"
+                unoptimized
               />
             ) : (
               <span className="text-xs font-bold text-portfolio-accent">CR</span>
