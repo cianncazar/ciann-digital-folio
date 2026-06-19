@@ -9,13 +9,34 @@ interface HeroProfileCardProps {
 }
 
 export function HeroProfileCard({ profile, categories }: HeroProfileCardProps) {
-  const displayImage = profile.profile_image_url || profile.avatar_image_url;
+  // Main slot: profile photo first, avatar as fallback, CR as last resort
+  const mainImage = profile.profile_image_url || profile.avatar_image_url;
+  // Avatar corner: only when a profile photo is also present (avoid showing avatar twice)
+  const cornerAvatar = profile.avatar_image_url && profile.profile_image_url
+    ? profile.avatar_image_url
+    : null;
 
   return (
     <section
-      className="rounded-2xl border border-portfolio-accent/18 bg-portfolio-surface p-6 shadow-2xl md:p-10"
+      className="relative rounded-2xl border border-portfolio-accent/18 bg-portfolio-surface p-6 shadow-2xl md:p-10"
       aria-label="About Ciann Renel Cazar"
     >
+      {/* Avatar — top-right corner, shown only when a profile photo also exists */}
+      {cornerAvatar && (
+        <div
+          className="absolute right-4 top-4 z-10 overflow-hidden rounded-full border-2 border-portfolio-accent shadow-lg md:right-6 md:top-6"
+          style={{ width: 80, height: 80 }}
+        >
+          <Image
+            src={cornerAvatar}
+            alt={`Avatar of ${profile.display_name}`}
+            fill
+            className="object-cover"
+            sizes="80px"
+          />
+        </div>
+      )}
+
       <div className="flex flex-col gap-8 md:flex-row md:items-start">
         {/* Profile photo */}
         <div className="flex justify-center md:flex-shrink-0">
@@ -28,9 +49,9 @@ export function HeroProfileCard({ profile, categories }: HeroProfileCardProps) {
               border: "2px solid #EDEF0D",
             }}
           >
-            {displayImage ? (
+            {mainImage ? (
               <Image
-                src={displayImage}
+                src={mainImage}
                 alt={`Profile photo of ${profile.display_name}`}
                 fill
                 className="object-cover"
