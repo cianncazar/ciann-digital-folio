@@ -57,19 +57,31 @@ export function ProfileForm({ profile }: ProfileFormProps) {
     };
 
     const RLS_HINT = "Save was blocked by a database policy. Run supabase/fix-all-rls.sql in your Supabase SQL Editor, then try again.";
+    const { data: { user } } = await supabase.auth.getUser();
 
-    if (profile?.id) {
+    // Resolve the target profile ID — prefer the one passed via props,
+    // but fall back to a DB lookup by user_id to prevent duplicate inserts.
+    let profileId = profile?.id;
+    if (!profileId && user?.id) {
+      const { data: existing } = await supabase
+        .from("profiles")
+        .select("id")
+        .eq("user_id", user.id)
+        .maybeSingle();
+      profileId = existing?.id;
+    }
+
+    if (profileId) {
       const { data: updated, error } = await supabase
         .from("profiles")
         .update(payload)
-        .eq("id", profile.id)
+        .eq("id", profileId)
         .select("id");
 
       setSaving(false);
       if (error) { setServerError(error.message); return; }
       if (!updated?.length) { setServerError(RLS_HINT); return; }
     } else {
-      const { data: { user } } = await supabase.auth.getUser();
       const { data: inserted, error } = await supabase
         .from("profiles")
         .insert({ ...payload, user_id: user?.id ?? null })
