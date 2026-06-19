@@ -56,28 +56,28 @@ export function ProfileForm({ profile }: ProfileFormProps) {
       updated_at: new Date().toISOString(),
     };
 
+    const RLS_HINT = "Save was blocked by a database policy. Run supabase/fix-all-rls.sql in your Supabase SQL Editor, then try again.";
+
     if (profile?.id) {
-      const { error } = await supabase
+      const { data: updated, error } = await supabase
         .from("profiles")
         .update(payload)
-        .eq("id", profile.id);
+        .eq("id", profile.id)
+        .select("id");
 
       setSaving(false);
-      if (error) {
-        setServerError(error.message);
-        return;
-      }
+      if (error) { setServerError(error.message); return; }
+      if (!updated?.length) { setServerError(RLS_HINT); return; }
     } else {
       const { data: { user } } = await supabase.auth.getUser();
-      const { error } = await supabase
+      const { data: inserted, error } = await supabase
         .from("profiles")
-        .insert({ ...payload, user_id: user?.id ?? null });
+        .insert({ ...payload, user_id: user?.id ?? null })
+        .select("id");
 
       setSaving(false);
-      if (error) {
-        setServerError(error.message);
-        return;
-      }
+      if (error) { setServerError(error.message); return; }
+      if (!inserted?.length) { setServerError(RLS_HINT); return; }
     }
 
     await revalidatePublicPages();
