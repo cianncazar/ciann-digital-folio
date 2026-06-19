@@ -40,7 +40,7 @@ export async function POST(request: NextRequest) {
 
   const admin = createAdminClient();
 
-  // Auto-create bucket on first upload
+  // Ensure bucket exists and is always public
   const { data: buckets } = await admin.storage.listBuckets();
   if (!buckets?.some((b) => b.id === BUCKET)) {
     const { error: bucketErr } = await admin.storage.createBucket(BUCKET, {
@@ -51,6 +51,8 @@ export async function POST(request: NextRequest) {
     if (bucketErr) {
       return NextResponse.json({ error: `Could not create storage bucket: ${bucketErr.message}` }, { status: 500 });
     }
+  } else {
+    await admin.storage.updateBucket(BUCKET, { public: true });
   }
 
   const ext = file.name.split(".").pop()?.toLowerCase() ?? "jpg";
