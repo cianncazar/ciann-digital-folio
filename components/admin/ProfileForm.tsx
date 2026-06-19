@@ -57,21 +57,14 @@ export function ProfileForm({ profile }: ProfileFormProps) {
     };
 
     if (profile?.id) {
-      const { data: updated, error } = await supabase
+      const { error } = await supabase
         .from("profiles")
         .update(payload)
-        .eq("id", profile.id)
-        .select("id");
+        .eq("id", profile.id);
 
       setSaving(false);
       if (error) {
         setServerError(error.message);
-        return;
-      }
-      if (!updated?.length) {
-        setServerError(
-          "Save blocked by a database permission rule. Run supabase/fix-profiles-rls.sql in your Supabase SQL Editor to fix it."
-        );
         return;
       }
     } else {
