@@ -1,12 +1,17 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { NAV_LINKS } from "@/lib/constants";
 
-export function SiteHeader() {
+interface SiteHeaderProps {
+  avatarUrl?: string | null;
+}
+
+export function SiteHeader({ avatarUrl }: SiteHeaderProps) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -45,11 +50,20 @@ export function SiteHeader() {
           })}
         </nav>
 
-        {/* Avatar mark (decorative) */}
+        {/* Avatar mark */}
         <div className="hidden items-center md:flex">
-          <div className="h-9 w-9 rounded-full border-2 border-portfolio-accent bg-portfolio-surfaceDark flex items-center justify-center overflow-hidden">
-            {/* TODO: Replace with actual avatar image once exported from Figma */}
-            <span className="text-xs font-bold text-portfolio-accent">CR</span>
+          <div className="h-9 w-9 rounded-full border-2 border-portfolio-accent bg-portfolio-surfaceDark flex items-center justify-center overflow-hidden relative">
+            {avatarUrl ? (
+              <Image
+                src={avatarUrl}
+                alt="Avatar"
+                fill
+                className="object-cover"
+                sizes="36px"
+              />
+            ) : (
+              <span className="text-xs font-bold text-portfolio-accent">CR</span>
+            )}
           </div>
         </div>
 
