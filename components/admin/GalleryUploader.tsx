@@ -24,50 +24,58 @@ export function GalleryUploader({ label, items, onChange }: GalleryUploaderProps
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [dragOver, setDragOver] = useState(false);
 
-  async function uploadFile(file: File) {
-    if (!file.type.startsWith("image/")) {
-      setUploadError("Please upload an image file.");
-      return;
-    }
-    if (file.size > 5 * 1024 * 1024) {
-      setUploadError("Image must be under 5 MB.");
+  async function uploadFiles(files: File[]) {
+    const valid = files.filter(
+      (f) => f.type.startsWith("image/") && f.size <= 5 * 1024 * 1024
+    );
+    const skipped = files.length - valid.length;
+    if (valid.length === 0) {
+      setUploadError("No valid images selected (must be image files under 5 MB).");
       return;
     }
 
     setUploadError(null);
-    setStatusText("Compressing…");
-    const compressed = await compressImage(file);
+    const added: GalleryItem[] = [];
+    const total = valid.length;
 
-    setStatusText("Uploading…");
-    const body = new FormData();
-    body.append("file", compressed);
-    body.append("storagePath", "projects");
+    for (let i = 0; i < total; i++) {
+      setStatusText(total > 1 ? `Compressing ${i + 1} of ${total}…` : "Compressing…");
+      const compressed = await compressImage(valid[i]);
 
-    try {
-      const res = await fetch("/api/admin/upload", { method: "POST", body });
-      const json = await res.json().catch(() => ({ error: "Invalid server response." }));
-      if (!res.ok) {
-        setUploadError(json.error ?? `Upload failed (${res.status}).`);
-      } else {
-        onChange([...items, { image_url: json.url as string, alt_text: "", caption: "" }]);
+      setStatusText(total > 1 ? `Uploading ${i + 1} of ${total}…` : "Uploading…");
+      const body = new FormData();
+      body.append("file", compressed);
+      body.append("storagePath", "projects");
+
+      try {
+        const res = await fetch("/api/admin/upload", { method: "POST", body });
+        const json = await res.json().catch(() => ({ error: "Invalid server response." }));
+        if (!res.ok) {
+          setUploadError(json.error ?? `Upload failed (${res.status}).`);
+        } else {
+          added.push({ image_url: json.url as string, alt_text: "", caption: "" });
+        }
+      } catch {
+        setUploadError("Network error — could not reach the upload endpoint.");
       }
-    } catch {
-      setUploadError("Network error — could not reach the upload endpoint.");
     }
+
+    if (added.length > 0) onChange([...items, ...added]);
+    if (skipped > 0) setUploadError(`${skipped} file(s) skipped — must be images under 5 MB.`);
     setStatusText(null);
   }
 
   function handleFileInput(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-    if (file) uploadFile(file);
+    const files = Array.from(e.target.files ?? []);
+    if (files.length) uploadFiles(files);
     e.target.value = "";
   }
 
   function handleDrop(e: React.DragEvent) {
     e.preventDefault();
     setDragOver(false);
-    const file = e.dataTransfer.files[0];
-    if (file) uploadFile(file);
+    const files = Array.from(e.dataTransfer.files).filter((f) => f.type.startsWith("image/"));
+    if (files.length) uploadFiles(files);
   }
 
   function remove(index: number) {
@@ -182,9 +190,9 @@ export function GalleryUploader({ label, items, onChange }: GalleryUploaderProps
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 4v16m8-8H4" />
             </svg>
             <p className={cn("text-sm font-semibold transition-colors", dragOver ? "text-portfolio-accent" : "text-portfolio-text")}>
-              {dragOver ? "Drop to add" : "Add image to gallery"}
+              {dragOver ? "Drop to add" : "Add images to gallery"}
             </p>
-            <p className="text-xs text-portfolio-textMuted">PNG · JPG · WebP · max 5 MB</p>
+            <p className="text-xs text-portfolio-textMuted">PNG · JPG · WebP · max 5 MB each · select multiple</p>
           </>
         )}
       </div>
@@ -193,6 +201,7 @@ export function GalleryUploader({ label, items, onChange }: GalleryUploaderProps
         ref={inputRef}
         type="file"
         accept="image/*"
+        multiple
         onChange={handleFileInput}
         className="hidden"
         aria-hidden="true"
