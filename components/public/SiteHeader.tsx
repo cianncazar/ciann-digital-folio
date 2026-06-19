@@ -52,14 +52,14 @@ export function SiteHeader({ avatarUrl }: SiteHeaderProps) {
 
         {/* Avatar mark */}
         <div className="hidden items-center md:flex">
-          <div className="h-9 w-9 rounded-full border-2 border-portfolio-accent bg-portfolio-surfaceDark flex items-center justify-center overflow-hidden relative">
+          <div className="h-9 w-9 rounded-full border-2 border-portfolio-accent bg-portfolio-surfaceDark flex items-center justify-center overflow-hidden">
             {avatarUrl ? (
               <Image
                 src={avatarUrl}
                 alt="Avatar"
-                fill
-                className="object-cover"
-                sizes="36px"
+                width={36}
+                height={36}
+                className="h-full w-full object-cover"
               />
             ) : (
               <span className="text-xs font-bold text-portfolio-accent">CR</span>
