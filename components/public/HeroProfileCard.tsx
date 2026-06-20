@@ -18,7 +18,7 @@ export function HeroProfileCard({ profile, categories }: HeroProfileCardProps) {
     >
       <div className="flex flex-col gap-8 md:flex-row md:items-start">
         {/* Profile photo */}
-        <div className="flex justify-center md:flex-shrink-0">
+        <div className="flex justify-center md:flex-shrink-0 motion-safe:animate-slideInLeft">
           <div
             className="relative overflow-hidden bg-portfolio-charcoal"
             style={{
@@ -48,40 +48,52 @@ export function HeroProfileCard({ profile, categories }: HeroProfileCardProps) {
         {/* Content */}
         <div className="flex flex-col gap-5">
           {/* Label */}
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-portfolio-textMuted">
+          <p
+            className="text-xs font-bold uppercase tracking-[0.2em] text-portfolio-textMuted motion-safe:animate-slideUp"
+            style={{ animationDelay: "80ms" }}
+          >
             Digital Portfolio
           </p>
 
           {/* Name */}
           <h1
-            className="font-heading text-4xl font-black uppercase leading-none tracking-tight text-portfolio-accent sm:text-5xl md:text-6xl"
-            style={{ letterSpacing: "-0.02em" }}
+            className="font-heading text-4xl font-black uppercase leading-none tracking-tight text-portfolio-accent sm:text-5xl md:text-6xl motion-safe:animate-slideUp"
+            style={{ letterSpacing: "-0.02em", animationDelay: "160ms" }}
           >
             {profile.display_name}
           </h1>
 
           {/* Headline */}
           {profile.headline && (
-            <p className="text-base font-semibold text-portfolio-textMuted">
+            <p
+              className="text-base font-semibold text-portfolio-textMuted motion-safe:animate-slideUp"
+              style={{ animationDelay: "240ms" }}
+            >
               {profile.headline}
             </p>
           )}
 
           {/* Bio */}
           {profile.short_bio && (
-            <p className="max-w-prose text-sm leading-relaxed text-portfolio-textMuted">
+            <p
+              className="max-w-prose text-sm leading-relaxed text-portfolio-textMuted motion-safe:animate-slideUp"
+              style={{ animationDelay: "320ms" }}
+            >
               {profile.short_bio}
             </p>
           )}
 
           {/* Category pills */}
           {categories.length > 0 && (
-            <div className="flex flex-wrap gap-2">
+            <div
+              className="flex flex-wrap gap-2 motion-safe:animate-slideUp"
+              style={{ animationDelay: "400ms" }}
+            >
               {categories.map((cat) => (
                 <Link
                   key={cat.id}
                   href={`/portfolio?category=${cat.slug}`}
-                  className="rounded-pill bg-portfolio-charcoal px-3 py-1 text-xs font-bold text-portfolio-text hover:bg-portfolio-accent hover:text-portfolio-background transition-colors"
+                  className="rounded-pill bg-portfolio-charcoal px-3 py-1 text-xs font-bold text-portfolio-text hover:bg-portfolio-accent hover:text-portfolio-background transition-colors duration-150"
                 >
                   {cat.name}
                 </Link>
@@ -90,7 +102,10 @@ export function HeroProfileCard({ profile, categories }: HeroProfileCardProps) {
           )}
 
           {/* CTA buttons */}
-          <div className="flex flex-wrap gap-3 pt-2">
+          <div
+            className="flex flex-wrap gap-3 pt-2 motion-safe:animate-slideUp"
+            style={{ animationDelay: "480ms" }}
+          >
             <Button asChild size="md" variant="primary">
               <Link href="/portfolio">View Portfolio</Link>
             </Button>

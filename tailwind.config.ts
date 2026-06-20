@@ -37,9 +37,34 @@ const config: Config = {
           "0%": { opacity: "0", transform: "translateY(8px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
+        slideUp: {
+          "0%": { opacity: "0", transform: "translateY(24px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        slideInLeft: {
+          "0%": { opacity: "0", transform: "translateX(-20px)" },
+          "100%": { opacity: "1", transform: "translateX(0)" },
+        },
+        slideInRight: {
+          "0%": { opacity: "0", transform: "translateX(20px)" },
+          "100%": { opacity: "1", transform: "translateX(0)" },
+        },
+        scaleIn: {
+          "0%": { opacity: "0", transform: "scale(0.85)" },
+          "100%": { opacity: "1", transform: "scale(1)" },
+        },
+        slideDown: {
+          "0%": { opacity: "0", transform: "translateY(-8px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
       },
       animation: {
         fadeIn: "fadeIn 0.3s ease forwards",
+        slideUp: "slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both",
+        slideInLeft: "slideInLeft 0.5s cubic-bezier(0.16, 1, 0.3, 1) both",
+        slideInRight: "slideInRight 0.5s cubic-bezier(0.16, 1, 0.3, 1) both",
+        scaleIn: "scaleIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both",
+        slideDown: "slideDown 0.2s cubic-bezier(0.16, 1, 0.3, 1) both",
       },
     },
   },

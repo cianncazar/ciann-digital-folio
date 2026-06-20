@@ -49,10 +49,13 @@ export default async function PortfolioPage({ searchParams }: PortfolioPageProps
     <SectionShell>
       {/* Header */}
       <div className="mb-8">
-        <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-portfolio-textMuted">
+        <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-portfolio-textMuted motion-safe:animate-slideUp">
           My Work
         </p>
-        <h1 className="font-heading text-4xl font-black uppercase text-portfolio-text sm:text-5xl">
+        <h1
+          className="font-heading text-4xl font-black uppercase text-portfolio-text sm:text-5xl motion-safe:animate-slideUp"
+          style={{ animationDelay: "80ms" }}
+        >
           Portfolio
         </h1>
       </div>

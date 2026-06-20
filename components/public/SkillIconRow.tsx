@@ -10,12 +10,13 @@ export function SkillIconRow({ skills }: SkillIconRowProps) {
 
   return (
     <div className="flex flex-wrap items-center gap-2" role="list" aria-label="Skills and tools">
-      {skills.map((skill) => (
+      {skills.map((skill, index) => (
         <div
           key={skill.id}
           role="listitem"
           title={skill.name}
-          className="group flex h-10 w-10 items-center justify-center rounded-xl bg-portfolio-charcoal p-1.5 transition-transform hover:scale-110"
+          className="group flex h-10 w-10 items-center justify-center rounded-xl bg-portfolio-charcoal p-1.5 transition-transform hover:scale-110 motion-safe:animate-scaleIn"
+          style={{ animationDelay: `${index * 40}ms` }}
         >
           {skill.icon_url ? (
             <Image

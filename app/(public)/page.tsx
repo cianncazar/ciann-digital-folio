@@ -60,7 +60,7 @@ export default async function HomePage() {
       {/* Featured Projects */}
       {featuredProjects && featuredProjects.length > 0 && (
         <SectionShell className="pt-0">
-          <div className="mb-6 flex items-center justify-between">
+          <div className="mb-6 flex items-center justify-between motion-safe:animate-slideUp">
             <h2 className="font-heading text-2xl font-black uppercase text-portfolio-text">
               Featured Work
             </h2>

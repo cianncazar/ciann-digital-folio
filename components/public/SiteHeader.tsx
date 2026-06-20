@@ -89,7 +89,7 @@ export function SiteHeader({ avatarUrl }: SiteHeaderProps) {
 
       {/* Mobile Nav */}
       {menuOpen && (
-        <div className="border-t border-portfolio-accent/10 bg-portfolio-charcoal md:hidden">
+        <div className="border-t border-portfolio-accent/10 bg-portfolio-charcoal md:hidden motion-safe:animate-slideDown">
           <nav className="flex flex-col p-4 gap-2" aria-label="Mobile navigation">
             {NAV_LINKS.map((link) => {
               const isActive =
