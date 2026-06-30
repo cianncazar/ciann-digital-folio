@@ -2,19 +2,42 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --color-background: #060605;
-  --color-black: #000000;
-  --color-charcoal: #11120F;
-  --color-surface: #616C4F;
-  --color-surface-light: #79835E;
-  --color-surface-dark: #535531;
-  --color-olive-muted: #898D74;
-  --color-accent: #EDEF0D;
-  --color-accent-soft: #AFE728;
-  --color-text: #F8F8F2;
-  --color-text-muted: #C7CBB8;
-  --color-border-accent: #EDEF0D;
+/* ─── Color tokens ────────────────────────────────────────────────────────────
+   Values are space-separated RGB channels so Tailwind's opacity modifier syntax
+   (bg-portfolio-accent/50) keeps working: rgb(var(--color-X) / <alpha>).
+   ──────────────────────────────────────────────────────────────────────────── */
+
+:root,
+[data-theme="dark"] {
+  --color-background:    6 6 5;       /* #060605 */
+  --color-black:         0 0 0;
+  --color-charcoal:      17 18 15;    /* #11120F */
+  --color-surface:       97 108 79;   /* #616C4F */
+  --color-surface-light: 121 131 94;  /* #79835E */
+  --color-surface-dark:  83 85 49;    /* #535531 */
+  --color-olive-muted:   137 141 116; /* #898D74 */
+  --color-accent:        237 239 13;  /* #EDEF0D */
+  --color-accent-soft:   175 231 40;  /* #AFE728 */
+  --color-text:          248 248 242; /* #F8F8F2 */
+  --color-text-muted:    199 203 184; /* #C7CBB8 */
+  --color-earth:         73 55 42;    /* #49372A */
+  --color-blue-dark:     33 52 67;    /* #213443 */
+}
+
+[data-theme="light"] {
+  --color-background:    242 241 235; /* #F2F1EB — warm cream */
+  --color-black:         0 0 0;
+  --color-charcoal:      255 255 255; /* #FFFFFF — white cards */
+  --color-surface:       138 145 113; /* #8A9171 — medium olive */
+  --color-surface-light: 163 172 138; /* #A3AC8A */
+  --color-surface-dark:  107 110 78;  /* #6B6E4E */
+  --color-olive-muted:   120 124 99;  /* #787C63 */
+  --color-accent:        92 90 0;     /* #5C5A00 — dark golden (AA contrast on cream) */
+  --color-accent-soft:   72 96 0;     /* #486000 — dark lime */
+  --color-text:          28 27 21;    /* #1C1B15 */
+  --color-text-muted:    88 91 72;    /* #585B48 */
+  --color-earth:         73 55 42;    /* #49372A */
+  --color-blue-dark:     33 52 67;    /* #213443 */
 }
 
 html {
@@ -22,16 +45,17 @@ html {
 }
 
 body {
-  background: var(--color-background);
-  color: var(--color-text);
+  background: rgb(var(--color-background));
+  color: rgb(var(--color-text));
   font-family: var(--font-inter), sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 /* Focus ring utility */
 .focus-ring:focus-visible {
-  outline: 2px solid #EDEF0D;
+  outline: 2px solid rgb(var(--color-accent));
   outline-offset: 3px;
 }
 
@@ -41,26 +65,26 @@ body {
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #060605;
+  background: rgb(var(--color-background));
 }
 ::-webkit-scrollbar-thumb {
-  background: #535531;
+  background: rgb(var(--color-surface-dark));
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #616C4F;
+  background: rgb(var(--color-surface));
 }
 
 /* Prose styles for project content */
 .prose-portfolio {
-  color: #C7CBB8;
+  color: rgb(var(--color-text-muted));
   line-height: 1.75;
 }
 .prose-portfolio h1,
 .prose-portfolio h2,
 .prose-portfolio h3,
 .prose-portfolio h4 {
-  color: #F8F8F2;
+  color: rgb(var(--color-text));
   font-family: var(--font-space-grotesk), sans-serif;
   font-weight: 700;
   margin-top: 1.5em;
@@ -70,17 +94,17 @@ body {
   margin-bottom: 1em;
 }
 .prose-portfolio a {
-  color: #EDEF0D;
+  color: rgb(var(--color-accent));
   text-decoration: underline;
 }
 .prose-portfolio code {
-  background: #11120F;
+  background: rgb(var(--color-charcoal));
   padding: 2px 6px;
   border-radius: 4px;
   font-size: 0.875em;
 }
 .prose-portfolio pre {
-  background: #11120F;
+  background: rgb(var(--color-charcoal));
   padding: 16px;
   border-radius: 8px;
   overflow-x: auto;

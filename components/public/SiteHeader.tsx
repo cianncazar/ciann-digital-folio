@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { NAV_LINKS } from "@/lib/constants";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 interface SiteHeaderProps {
   avatarUrl?: string | null;
@@ -50,8 +51,9 @@ export function SiteHeader({ avatarUrl }: SiteHeaderProps) {
           })}
         </nav>
 
-        {/* Avatar mark */}
-        <div className="hidden items-center md:flex">
+        {/* Avatar mark + theme toggle (desktop) */}
+        <div className="hidden items-center gap-3 md:flex">
+          <ThemeToggle />
           <div className="h-9 w-9 rounded-full border-2 border-portfolio-accent bg-portfolio-surfaceDark flex items-center justify-center overflow-hidden">
             {avatarUrl ? (
               <Image
@@ -68,9 +70,11 @@ export function SiteHeader({ avatarUrl }: SiteHeaderProps) {
           </div>
         </div>
 
-        {/* Mobile menu toggle */}
+        {/* Theme toggle + hamburger (mobile) */}
+        <div className="flex items-center gap-2 md:hidden">
+        <ThemeToggle />
         <button
-          className="md:hidden text-portfolio-text hover:text-portfolio-accent focus-ring rounded-md p-1"
+          className="text-portfolio-text hover:text-portfolio-accent focus-ring rounded-md p-1"
           onClick={() => setMenuOpen((v) => !v)}
           aria-label="Toggle menu"
           aria-expanded={menuOpen}
@@ -85,6 +89,7 @@ export function SiteHeader({ avatarUrl }: SiteHeaderProps) {
             </svg>
           )}
         </button>
+        </div>
       </div>
 
       {/* Mobile Nav */}

@@ -2,6 +2,7 @@
 
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 interface AdminHeaderProps {
   title?: string;
@@ -23,6 +24,7 @@ export function AdminHeader({ title }: AdminHeaderProps) {
         <h1 className="font-heading text-base font-bold text-portfolio-text">{title}</h1>
       )}
       <div className="ml-auto flex items-center gap-3">
+        <ThemeToggle />
         <button
           onClick={handleSignOut}
           className="text-xs font-semibold text-portfolio-textMuted hover:text-portfolio-accent transition-colors focus-ring rounded-md px-2 py-1"
