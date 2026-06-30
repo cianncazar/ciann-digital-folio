@@ -33,11 +33,7 @@ export function ImageUploader({
 
   async function uploadFile(file: File) {
     if (!file.type.startsWith("image/")) {
-      setUploadError("Please upload an image file (PNG, JPG, WebP).");
-      return;
-    }
-    if (file.size > 5 * 1024 * 1024) {
-      setUploadError("Image must be under 5 MB.");
+      setUploadError("Please upload an image file (PNG, JPG, WebP, GIF, SVG).");
       return;
     }
 
@@ -171,7 +167,7 @@ export function ImageUploader({
                   {dragOver ? "Drop to upload" : "Drag & drop or click to browse"}
                 </p>
                 <p className="mt-0.5 text-xs text-portfolio-textMuted">
-                  PNG · JPG · WebP &nbsp;·&nbsp; max 5 MB
+                  PNG · JPG · WebP · GIF · SVG &nbsp;·&nbsp; any size, auto-compressed
                 </p>
               </div>
             </>

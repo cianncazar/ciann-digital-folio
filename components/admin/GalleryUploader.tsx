@@ -25,12 +25,10 @@ export function GalleryUploader({ label, items, onChange }: GalleryUploaderProps
   const [dragOver, setDragOver] = useState(false);
 
   async function uploadFiles(files: File[]) {
-    const valid = files.filter(
-      (f) => f.type.startsWith("image/") && f.size <= 5 * 1024 * 1024
-    );
+    const valid = files.filter((f) => f.type.startsWith("image/"));
     const skipped = files.length - valid.length;
     if (valid.length === 0) {
-      setUploadError("No valid images selected (must be image files under 5 MB).");
+      setUploadError("No valid images selected (must be image files).");
       return;
     }
 
@@ -61,7 +59,7 @@ export function GalleryUploader({ label, items, onChange }: GalleryUploaderProps
     }
 
     if (added.length > 0) onChange([...items, ...added]);
-    if (skipped > 0) setUploadError(`${skipped} file(s) skipped — must be images under 5 MB.`);
+    if (skipped > 0) setUploadError(`${skipped} file(s) skipped — must be image files.`);
     setStatusText(null);
   }
 
@@ -192,7 +190,7 @@ export function GalleryUploader({ label, items, onChange }: GalleryUploaderProps
             <p className={cn("text-sm font-semibold transition-colors", dragOver ? "text-portfolio-accent" : "text-portfolio-text")}>
               {dragOver ? "Drop to add" : "Add images to gallery"}
             </p>
-            <p className="text-xs text-portfolio-textMuted">PNG · JPG · WebP · max 5 MB each · select multiple</p>
+            <p className="text-xs text-portfolio-textMuted">PNG · JPG · WebP · GIF · any size, auto-compressed · select multiple</p>
           </>
         )}
       </div>

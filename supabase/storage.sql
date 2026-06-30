@@ -9,12 +9,12 @@ values (
   'portfolio-public',
   'portfolio-public',
   true,
-  5242880,   -- 5 MB limit
+  20971520,  -- 20 MB limit (raster images are compressed client-side before upload; GIFs/SVGs bypass compression)
   array['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml']
 )
 on conflict (id) do update
   set public = true,
-      file_size_limit = 5242880,
+      file_size_limit = 20971520,
       allowed_mime_types = array['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml'];
 
 -- RLS: anyone can read files in the public bucket

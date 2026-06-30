@@ -3,7 +3,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
 const BUCKET = "portfolio-public";
-const MAX_BYTES = 5 * 1024 * 1024;
+const MAX_BYTES = 20 * 1024 * 1024; // 20 MB — raster images are compressed client-side before upload; GIFs/SVGs bypass compression
 const ALLOWED_MIME = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/svg+xml"];
 
 export async function POST(request: NextRequest) {
@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
   }
 
   if (file.size > MAX_BYTES) {
-    return NextResponse.json({ error: "File must be under 5 MB." }, { status: 400 });
+    return NextResponse.json({ error: "File must be under 20 MB." }, { status: 400 });
   }
 
   const admin = createAdminClient();
@@ -52,7 +52,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: `Could not create storage bucket: ${bucketErr.message}` }, { status: 500 });
     }
   } else {
-    await admin.storage.updateBucket(BUCKET, { public: true });
+    await admin.storage.updateBucket(BUCKET, { public: true, fileSizeLimit: MAX_BYTES });
   }
 
   const ext = file.name.split(".").pop()?.toLowerCase() ?? "jpg";

@@ -1,18 +1,20 @@
 const MAX_WIDTH = 1920;
 const MAX_HEIGHT = 1080;
-const QUALITY = 0.82;
+// Stepped quality levels tried in order until the output fits under TARGET_MAX_BYTES
+const QUALITY_STEPS = [0.82, 0.70, 0.55, 0.40];
+const TARGET_MAX_BYTES = 4.5 * 1024 * 1024;
 
 /**
  * Compresses an image file using the Canvas API.
  * - Scales down to fit within MAX_WIDTH × MAX_HEIGHT (preserving aspect ratio)
- * - Outputs WebP at QUALITY (falls back to original if WebP unsupported or larger)
+ * - Outputs WebP, stepping down quality until the result is under 4.5 MB
  * - GIFs are returned as-is to preserve animation
+ * - Falls back to the original if all attempts produce a larger file
  */
 export async function compressImage(
   file: File,
   maxWidth = MAX_WIDTH,
   maxHeight = MAX_HEIGHT,
-  quality = QUALITY
 ): Promise<File> {
   if (!file.type.startsWith("image/") || file.type === "image/gif") {
     return file;
@@ -43,18 +45,30 @@ export async function compressImage(
       }
       ctx.drawImage(img, 0, 0, width, height);
 
-      canvas.toBlob(
-        (blob) => {
-          if (!blob || blob.size >= file.size) {
-            resolve(file);
-            return;
-          }
-          const name = file.name.replace(/\.[^.]+$/, ".webp");
-          resolve(new File([blob], name, { type: "image/webp" }));
-        },
-        "image/webp",
-        quality
-      );
+      let step = 0;
+      function tryEncode() {
+        canvas.toBlob(
+          (blob) => {
+            if (!blob) { resolve(file); return; }
+            const isLast = step === QUALITY_STEPS.length - 1;
+            if (blob.size <= TARGET_MAX_BYTES || isLast) {
+              // Always prefer compressed over original for large source files
+              const webpName = file.name.replace(/\.[^.]+$/, ".webp");
+              resolve(
+                blob.size < file.size
+                  ? new File([blob], webpName, { type: "image/webp" })
+                  : file
+              );
+            } else {
+              step++;
+              tryEncode();
+            }
+          },
+          "image/webp",
+          QUALITY_STEPS[step]
+        );
+      }
+      tryEncode();
     };
 
     img.onerror = () => {
