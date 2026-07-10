@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { NAV_LINKS, SITE_NAME } from "@/lib/constants";
+import { getSocialIcon } from "@/lib/social-icon";
 import type { SocialLink } from "@/types/portfolio";
 
 interface SiteFooterProps {
@@ -34,19 +35,22 @@ export function SiteFooter({ socialLinks = [] }: SiteFooterProps) {
 
           {/* Social links */}
           {socialLinks.length > 0 && (
-            <div className="flex items-center gap-3">
-              {socialLinks.map((sl) => (
-                <a
-                  key={sl.id}
-                  href={sl.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={sl.label}
-                  className="text-portfolio-textMuted hover:text-portfolio-accent transition-colors text-xs"
-                >
-                  {sl.label}
-                </a>
-              ))}
+            <div className="flex items-center gap-4">
+              {socialLinks.map((sl) => {
+                const Icon = getSocialIcon(sl.label);
+                return (
+                  <a
+                    key={sl.id}
+                    href={sl.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={sl.label}
+                    className="text-portfolio-textMuted hover:text-portfolio-accent transition-colors"
+                  >
+                    <Icon className="h-5 w-5" />
+                  </a>
+                );
+              })}
             </div>
           )}
         </div>

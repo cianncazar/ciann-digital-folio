@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { revalidatePublicPages } from "@/app/admin/actions";
+import { getSocialIcon } from "@/lib/social-icon";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import type { SocialLink } from "@/types/portfolio";
@@ -15,11 +16,10 @@ interface SocialLinksManagerProps {
 interface LinkForm {
   label: string;
   url: string;
-  icon_name: string;
   sort_order: number;
 }
 
-const empty: LinkForm = { label: "", url: "", icon_name: "", sort_order: 0 };
+const empty: LinkForm = { label: "", url: "", sort_order: 0 };
 
 export function SocialLinksManager({ socialLinks }: SocialLinksManagerProps) {
   const router = useRouter();
@@ -64,7 +64,7 @@ export function SocialLinksManager({ socialLinks }: SocialLinksManagerProps) {
 
   function startEdit(sl: SocialLink) {
     setEditingId(sl.id);
-    setForm({ label: sl.label, url: sl.url, icon_name: sl.icon_name ?? "", sort_order: sl.sort_order });
+    setForm({ label: sl.label, url: sl.url, sort_order: sl.sort_order });
   }
 
   async function handleDelete(id: string, label: string) {
@@ -92,9 +92,12 @@ export function SocialLinksManager({ socialLinks }: SocialLinksManagerProps) {
               key={sl.id}
               className="flex items-center justify-between rounded-xl border border-portfolio-accent/10 bg-portfolio-charcoal px-4 py-3"
             >
-              <div>
-                <p className="text-sm font-semibold text-portfolio-text">{sl.label}</p>
-                <p className="text-xs text-portfolio-oliveMuted truncate max-w-xs">{sl.url}</p>
+              <div className="flex items-center gap-3">
+                {(() => { const Icon = getSocialIcon(sl.label); return <Icon className="h-5 w-5 flex-shrink-0 text-portfolio-accent" />; })()}
+                <div>
+                  <p className="text-sm font-semibold text-portfolio-text">{sl.label}</p>
+                  <p className="text-xs text-portfolio-oliveMuted truncate max-w-xs">{sl.url}</p>
+                </div>
               </div>
               <div className="flex gap-2">
                 <Button variant="ghost" size="sm" onClick={() => toggleVisible(sl)}>
@@ -114,21 +117,20 @@ export function SocialLinksManager({ socialLinks }: SocialLinksManagerProps) {
           {editingId ? "Edit Link" : "Add Link"}
         </h3>
         <div className="flex flex-col gap-4">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <Input
-              id="sl_label"
-              label="Label *"
-              placeholder="GitHub"
-              value={form.label}
-              onChange={(e) => handleChange("label", e.target.value)}
-            />
-            <Input
-              id="sl_icon"
-              label="Icon Name"
-              placeholder="github"
-              value={form.icon_name}
-              onChange={(e) => handleChange("icon_name", e.target.value)}
-            />
+          <div className="flex items-end gap-3">
+            <div className="flex-1">
+              <Input
+                id="sl_label"
+                label="Label *"
+                placeholder="GitHub"
+                value={form.label}
+                onChange={(e) => handleChange("label", e.target.value)}
+              />
+            </div>
+            {/* Live icon preview — updates as you type the label */}
+            <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg border border-portfolio-accent/20 bg-portfolio-background mb-0.5" title="Matched icon">
+              {(() => { const Icon = getSocialIcon(form.label || "link"); return <Icon className="h-5 w-5 text-portfolio-accent" />; })()}
+            </div>
           </div>
           <Input
             id="sl_url"
