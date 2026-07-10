@@ -7,6 +7,7 @@ import { SectionShell } from "@/components/public/SectionShell";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import ReactMarkdown from "react-markdown";
+import { GalleryViewer } from "@/components/public/GalleryViewer";
 
 interface ProjectDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -101,22 +102,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
           {images.length > 0 && (
             <div className="mt-10">
               <h2 className="mb-4 font-heading text-xl font-bold text-portfolio-text">Gallery</h2>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {images.map((img) => (
-                  <div key={img.id} className="overflow-hidden rounded-xl border border-portfolio-accent/10">
-                    <Image
-                      src={img.image_url}
-                      alt={img.alt_text ?? project.title}
-                      width={800}
-                      height={500}
-                      className="w-full object-cover"
-                    />
-                    {img.caption && (
-                      <p className="p-2 text-xs text-portfolio-textMuted">{img.caption}</p>
-                    )}
-                  </div>
-                ))}
-              </div>
+              <GalleryViewer images={images} projectTitle={project.title} />
             </div>
           )}
         </div>
