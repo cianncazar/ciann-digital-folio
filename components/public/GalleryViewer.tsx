@@ -50,21 +50,22 @@ export function GalleryViewer({ images, projectTitle }: GalleryViewerProps) {
 
   return (
     <>
-      {/* Thumbnail grid */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      {/* Masonry thumbnail grid — images render at their natural aspect ratios */}
+      <div className="columns-1 gap-4 sm:columns-2">
         {images.map((img, i) => (
           <button
             key={img.id}
             onClick={() => open(i)}
-            className="group overflow-hidden rounded-xl border border-portfolio-accent/10 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-portfolio-accent"
+            className="group mb-4 block w-full break-inside-avoid overflow-hidden rounded-xl border border-portfolio-accent/10 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-portfolio-accent"
             aria-label={`View image ${i + 1}: ${img.alt_text ?? projectTitle}`}
           >
-            <div className="relative aspect-[16/10] w-full bg-portfolio-surfaceDark">
+            <div className="relative overflow-hidden">
               <Image
                 src={img.image_url}
                 alt={img.alt_text ?? projectTitle}
-                fill
-                className="object-cover transition-transform duration-300 group-hover:scale-105"
+                width={800}
+                height={600}
+                className="h-auto w-full transition-transform duration-300 group-hover:scale-105"
                 sizes="(max-width: 640px) 100vw, 50vw"
               />
               {/* Hover overlay */}
