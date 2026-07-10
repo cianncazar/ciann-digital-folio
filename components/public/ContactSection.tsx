@@ -1,21 +1,11 @@
 import { Button } from "@/components/ui/Button";
+import { getSocialIcon } from "@/lib/social-icon";
 import type { Profile, SocialLink } from "@/types/portfolio";
 
 interface ContactSectionProps {
   profile: Profile;
   socialLinks: SocialLink[];
 }
-
-const socialIcons: Record<string, string> = {
-  GitHub: "GH",
-  LinkedIn: "LI",
-  Behance: "Be",
-  Dribbble: "Dr",
-  Facebook: "Fb",
-  Instagram: "Ig",
-  Twitter: "Tw",
-  Email: "@",
-};
 
 export function ContactSection({ profile, socialLinks }: ContactSectionProps) {
   return (
@@ -51,20 +41,23 @@ export function ContactSection({ profile, socialLinks }: ContactSectionProps) {
         <div className="flex flex-col gap-5 motion-safe:animate-slideInRight" style={{ animationDelay: "120ms" }}>
           {socialLinks.length > 0 && (
             <div className="flex flex-wrap gap-3">
-              {socialLinks.map((sl, index) => (
-                <a
-                  key={sl.id}
-                  href={sl.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={sl.label}
-                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-portfolio-charcoal text-xs font-bold text-portfolio-text hover:bg-portfolio-accent hover:text-portfolio-background transition-all duration-150 hover:scale-110 motion-safe:animate-scaleIn"
-                  style={{ animationDelay: `${200 + index * 50}ms` }}
-                  title={sl.label}
-                >
-                  {socialIcons[sl.label] ?? sl.label.slice(0, 2).toUpperCase()}
-                </a>
-              ))}
+              {socialLinks.map((sl, index) => {
+                const Icon = getSocialIcon(sl.label);
+                return (
+                  <a
+                    key={sl.id}
+                    href={sl.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={sl.label}
+                    className="flex h-10 w-10 items-center justify-center rounded-xl bg-portfolio-charcoal text-portfolio-text hover:bg-portfolio-accent hover:text-portfolio-background transition-all duration-150 hover:scale-110 motion-safe:animate-scaleIn"
+                    style={{ animationDelay: `${200 + index * 50}ms` }}
+                    title={sl.label}
+                  >
+                    <Icon className="h-5 w-5" />
+                  </a>
+                );
+              })}
             </div>
           )}
           <div className="flex flex-wrap gap-3">
