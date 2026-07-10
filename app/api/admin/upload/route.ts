@@ -52,7 +52,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: `Could not create storage bucket: ${bucketErr.message}` }, { status: 500 });
     }
   } else {
-    await admin.storage.updateBucket(BUCKET, { public: true, fileSizeLimit: MAX_BYTES });
+    await admin.storage.updateBucket(BUCKET, { public: true, fileSizeLimit: MAX_BYTES, allowedMimeTypes: ALLOWED_MIME });
   }
 
   const ext = file.name.split(".").pop()?.toLowerCase() ?? "jpg";
