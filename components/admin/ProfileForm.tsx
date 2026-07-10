@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { Button } from "@/components/ui/Button";
 import { ImageUploader } from "@/components/admin/ImageUploader";
+import { ResumeUploader } from "@/components/admin/ResumeUploader";
 import type { Profile } from "@/types/portfolio";
 
 interface ProfileFormProps {
@@ -171,12 +172,12 @@ export function ProfileForm({ profile }: ProfileFormProps) {
         helpText="The cartoon head illustration from Figma."
         error={errors.avatar_image_url?.message}
       />
-      <Input
-        id="resume_url"
-        label="Resume URL"
-        placeholder="https://..."
+      <ResumeUploader
+        label="Resume / CV"
+        value={watch("resume_url") ?? ""}
+        onChange={(url) => setValue("resume_url", url, { shouldValidate: true })}
+        helpText="Uploaded PDF will be linked as the Download CV button on your homepage."
         error={errors.resume_url?.message}
-        {...register("resume_url")}
       />
 
       {serverError && (

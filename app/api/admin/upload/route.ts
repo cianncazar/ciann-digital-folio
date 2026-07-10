@@ -3,8 +3,8 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
 const BUCKET = "portfolio-public";
-const MAX_BYTES = 20 * 1024 * 1024; // 20 MB — raster images are compressed client-side before upload; GIFs/SVGs bypass compression
-const ALLOWED_MIME = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/svg+xml"];
+const MAX_BYTES = 20 * 1024 * 1024;
+const ALLOWED_MIME = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/svg+xml", "application/pdf"];
 
 export async function POST(request: NextRequest) {
   // Require authenticated admin session
@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
   }
 
   if (!ALLOWED_MIME.includes(file.type)) {
-    return NextResponse.json({ error: "Only image files are allowed (PNG, JPG, WebP, GIF, SVG)." }, { status: 400 });
+    return NextResponse.json({ error: "Only image files (PNG, JPG, WebP, GIF, SVG) and PDF are allowed." }, { status: 400 });
   }
 
   if (file.size > MAX_BYTES) {

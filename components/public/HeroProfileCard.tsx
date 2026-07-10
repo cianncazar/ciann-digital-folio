@@ -112,11 +112,13 @@ export function HeroProfileCard({ profile, categories }: HeroProfileCardProps) {
             <Button asChild size="md" variant="secondary">
               <Link href="/contact">Contact Me</Link>
             </Button>
-            <Button asChild size="md" variant="ghost">
-              <a href="/CiannCazarResume.pdf" download="CiannCazarResume.pdf">
-                Download CV
-              </a>
-            </Button>
+            {profile.resume_url && (
+              <Button asChild size="md" variant="ghost">
+                <a href={profile.resume_url} target="_blank" rel="noopener noreferrer" download>
+                  Download CV
+                </a>
+              </Button>
+            )}
           </div>
         </div>
       </div>
