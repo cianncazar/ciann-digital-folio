@@ -9,7 +9,7 @@ import {
   SiGraphql, SiRedux, SiJest, SiVitest, SiWebpack, SiVite,
   SiFlutter, SiSwift, SiKotlin, SiDart,
   SiPhp, SiLaravel, SiRuby, SiRubyonrails, SiGo, SiRust,
-  SiCplusplus, SiBlender, SiUnity, SiUnrealengine,
+  SiCsharp, SiCplusplus, SiBlender, SiUnity, SiUnrealengine,
   SiAdobephotoshop, SiAdobeillustrator, SiAdobeaftereffects,
   SiAdobepremierepro, SiAdobexd, SiAdobeindesign,
   SiWebflow, SiWordpress, SiFramer, SiNotion,
@@ -65,6 +65,8 @@ const SKILL_ICON_MAP: Record<string, IconType> = {
   swift: SiSwift,
   kotlin: SiKotlin,
   dart: SiDart,
+  "c#": SiCsharp,
+  csharp: SiCsharp,
   "c++": SiCplusplus,
   cpp: SiCplusplus,
 
