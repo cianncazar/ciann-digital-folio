@@ -49,7 +49,7 @@ export function HeroProfileCard({ profile, categories }: HeroProfileCardProps) {
         <div className="flex flex-col gap-5">
           {/* Label */}
           <p
-            className="text-xs font-bold uppercase tracking-[0.2em] text-portfolio-textMuted motion-safe:animate-slideUp"
+            className="text-xs font-bold uppercase tracking-[0.2em] text-portfolio-text/60 motion-safe:animate-slideUp"
             style={{ animationDelay: "80ms" }}
           >
             Digital Portfolio
@@ -66,7 +66,7 @@ export function HeroProfileCard({ profile, categories }: HeroProfileCardProps) {
           {/* Headline */}
           {profile.headline && (
             <p
-              className="text-base font-semibold text-portfolio-textMuted motion-safe:animate-slideUp"
+              className="text-base font-semibold text-portfolio-text motion-safe:animate-slideUp"
               style={{ animationDelay: "240ms" }}
             >
               {profile.headline}
@@ -76,7 +76,7 @@ export function HeroProfileCard({ profile, categories }: HeroProfileCardProps) {
           {/* Bio */}
           {profile.short_bio && (
             <p
-              className="max-w-prose text-sm leading-relaxed text-portfolio-textMuted motion-safe:animate-slideUp"
+              className="max-w-prose text-sm leading-relaxed text-portfolio-text/80 motion-safe:animate-slideUp"
               style={{ animationDelay: "320ms" }}
             >
               {profile.short_bio}
@@ -113,7 +113,7 @@ export function HeroProfileCard({ profile, categories }: HeroProfileCardProps) {
               <Link href="/contact">Contact Me</Link>
             </Button>
             {profile.resume_url && (
-              <Button asChild size="md" variant="ghost">
+              <Button asChild size="md" variant="ghost" className="text-portfolio-text hover:text-portfolio-accent underline underline-offset-4">
                 <a href={profile.resume_url} target="_blank" rel="noopener noreferrer" download>
                   Download CV
                 </a>
