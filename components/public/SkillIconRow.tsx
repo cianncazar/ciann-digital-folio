@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { getSkillIcon } from "@/lib/skill-icon";
 import type { Skill } from "@/types/portfolio";
 
 interface SkillIconRowProps {
@@ -26,14 +27,22 @@ export function SkillIconRow({ skills }: SkillIconRowProps) {
               height={28}
               className="h-7 w-7 object-contain"
             />
-          ) : (
-            <span
-              className="text-xs font-bold leading-none"
-              style={{ color: skill.color_hex ?? "#898D74" }}
-            >
-              {skill.name.slice(0, 2).toUpperCase()}
-            </span>
-          )}
+          ) : (() => {
+            const Icon = getSkillIcon(skill.name);
+            return Icon ? (
+              <Icon
+                className="h-5 w-5"
+                style={{ color: skill.color_hex ?? undefined }}
+              />
+            ) : (
+              <span
+                className="text-xs font-bold leading-none"
+                style={{ color: skill.color_hex ?? "#898D74" }}
+              >
+                {skill.name.slice(0, 2).toUpperCase()}
+              </span>
+            );
+          })()}
         </div>
       ))}
     </div>

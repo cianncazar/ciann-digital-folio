@@ -10,6 +10,7 @@ import { revalidatePublicPages } from "@/app/admin/actions";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { ImageUploader } from "@/components/admin/ImageUploader";
+import { getSkillIcon } from "@/lib/skill-icon";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { SKILL_TYPES } from "@/lib/constants";
@@ -108,13 +109,29 @@ export function SkillManager({ skills }: SkillManagerProps) {
         </h2>
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <Input
-              id="skill_name"
-              label="Name *"
-              placeholder="Figma"
-              error={errors.name?.message}
-              {...register("name")}
-            />
+            <div className="flex items-end gap-3">
+              <div className="flex-1">
+                <Input
+                  id="skill_name"
+                  label="Name *"
+                  placeholder="Figma"
+                  error={errors.name?.message}
+                  {...register("name")}
+                />
+              </div>
+              {/* Live icon preview — updates as you type */}
+              <div
+                className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg border border-portfolio-accent/20 bg-portfolio-background mb-0.5"
+                title="Matched icon"
+              >
+                {(() => {
+                  const Icon = getSkillIcon(watch("name") ?? "");
+                  return Icon
+                    ? <Icon className="h-5 w-5 text-portfolio-accent" />
+                    : <span className="text-xs font-bold text-portfolio-oliveMuted">?</span>;
+                })()}
+              </div>
+            </div>
             <Select
               id="skill_type"
               label="Type *"
@@ -125,11 +142,11 @@ export function SkillManager({ skills }: SkillManagerProps) {
             />
           </div>
           <ImageUploader
-            label="Icon Image"
+            label="Icon Image (optional — overrides auto icon)"
             value={watch("icon_url") ?? ""}
             onChange={(url) => setValue("icon_url", url, { shouldValidate: true })}
             storagePath="skills"
-            helpText="SVG or PNG icon displayed next to the skill name."
+            helpText="Upload a custom SVG or PNG only if the auto icon doesn't match."
             error={errors.icon_url?.message}
           />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
