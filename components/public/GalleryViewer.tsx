@@ -50,41 +50,49 @@ export function GalleryViewer({ images, projectTitle }: GalleryViewerProps) {
 
   return (
     <>
-      {/* Masonry thumbnail grid — images render at their natural aspect ratios */}
-      <div className="columns-1 gap-4 sm:columns-2">
-        {images.map((img, i) => (
-          <button
-            key={img.id}
-            onClick={() => open(i)}
-            className="group mb-4 block w-full break-inside-avoid overflow-hidden rounded-xl border border-portfolio-accent/10 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-portfolio-accent"
-            aria-label={`View image ${i + 1}: ${img.alt_text ?? projectTitle}`}
-          >
-            <div className="relative overflow-hidden">
-              <Image
-                src={img.image_url}
-                alt={img.alt_text ?? projectTitle}
-                width={800}
-                height={600}
-                className="h-auto w-full transition-transform duration-300 group-hover:scale-105"
-                sizes="(max-width: 640px) 100vw, 50vw"
-              />
-              {/* Hover overlay */}
-              <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-200 group-hover:bg-black/30">
-                <svg
-                  className="h-8 w-8 text-white opacity-0 drop-shadow-lg transition-opacity duration-200 group-hover:opacity-100"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0zm-3-3v6m-3-3h6" />
-                </svg>
-              </div>
+      {/* Masonry grid — even indices in left column, odd in right → left-to-right reading order */}
+      <div className="flex gap-4">
+        {[images.filter((_, i) => i % 2 === 0), images.filter((_, i) => i % 2 === 1)].map(
+          (col, colIdx) => (
+            <div key={colIdx} className="flex flex-1 flex-col gap-4">
+              {col.map((img) => {
+                const i = images.indexOf(img);
+                return (
+                  <button
+                    key={img.id}
+                    onClick={() => open(i)}
+                    className="group overflow-hidden rounded-xl border border-portfolio-accent/10 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-portfolio-accent"
+                    aria-label={`View image ${i + 1}: ${img.alt_text ?? projectTitle}`}
+                  >
+                    <div className="relative overflow-hidden">
+                      <Image
+                        src={img.image_url}
+                        alt={img.alt_text ?? projectTitle}
+                        width={800}
+                        height={600}
+                        className="h-auto w-full transition-transform duration-300 group-hover:scale-105"
+                        sizes="(max-width: 640px) 100vw, 50vw"
+                      />
+                      <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-200 group-hover:bg-black/30">
+                        <svg
+                          className="h-8 w-8 text-white opacity-0 drop-shadow-lg transition-opacity duration-200 group-hover:opacity-100"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0zm-3-3v6m-3-3h6" />
+                        </svg>
+                      </div>
+                    </div>
+                    {img.caption && (
+                      <p className="p-2 text-xs text-portfolio-textMuted">{img.caption}</p>
+                    )}
+                  </button>
+                );
+              })}
             </div>
-            {img.caption && (
-              <p className="p-2 text-xs text-portfolio-textMuted">{img.caption}</p>
-            )}
-          </button>
-        ))}
+          )
+        )}
       </div>
 
       {/* Lightbox */}
