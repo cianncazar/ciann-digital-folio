@@ -1,4 +1,11 @@
-import type { IconType } from "react-icons";
+import type { IconType, IconBaseProps } from "react-icons";
+
+// Claude / Anthropic — not yet in react-icons v4, so inlined manually
+const ClaudeIcon: IconType = ({ className, style }: IconBaseProps) => (
+  <svg className={className} style={style} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M13.827 3.52h-3.654L1 19.835h3.789l1.97-5.018h7.077l1.97 5.018H19.5L13.827 3.52zm-1.827 2.987 2.534 6.455H9.466l2.534-6.455z" />
+  </svg>
+);
 import {
   SiFigma, SiReact, SiVuedotjs, SiAngular, SiNextdotjs, SiSvelte,
   SiTypescript, SiJavascript, SiPython, SiNodedotjs, SiDeno,
@@ -144,6 +151,10 @@ const SKILL_ICON_MAP: Record<string, IconType> = {
 
   // Mobile
   flutter: SiFlutter,
+
+  // AI
+  claude: ClaudeIcon,
+  anthropic: ClaudeIcon,
 };
 
 export function getSkillIcon(name: string): IconType | null {
