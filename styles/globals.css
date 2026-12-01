@@ -140,3 +140,6 @@ body {
 .prose-portfolio thead tr:has(th:empty:only-child),
 .prose-portfolio thead th:empty { display: none; }
 .prose-portfolio td:first-child { width: 7rem; font-weight: 600; }
+
+/* Table header: keep first column label from wrapping awkwardly */
+.prose-portfolio td:first-child { white-space: nowrap; }
