@@ -7,6 +7,7 @@ import { SectionShell } from "@/components/public/SectionShell";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { GalleryViewer } from "@/components/public/GalleryViewer";
 
 interface ProjectDetailPageProps {
@@ -94,7 +95,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
           {/* Full content */}
           {project.content && (
             <div className="prose-portfolio mt-8">
-              <ReactMarkdown>{project.content}</ReactMarkdown>
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>{project.content}</ReactMarkdown>
             </div>
           )}
 
