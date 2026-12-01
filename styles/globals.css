@@ -118,3 +118,25 @@ body {
 .prose-portfolio li {
   margin-bottom: 0.25em;
 }
+
+/* Markdown tables */
+.prose-portfolio table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 0.9rem;
+  table-layout: fixed;
+}
+.prose-portfolio th,
+.prose-portfolio td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.prose-portfolio thead:empty,
+.prose-portfolio thead tr:has(th:empty:only-child),
+.prose-portfolio thead th:empty { display: none; }
+.prose-portfolio td:first-child { width: 7rem; font-weight: 600; }
