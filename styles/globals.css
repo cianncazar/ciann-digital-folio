@@ -143,3 +143,4 @@ body {
 
 /* Table header: keep first column label from wrapping awkwardly */
 .prose-portfolio td:first-child { white-space: nowrap; }
+.prose-portfolio thead:has(th:empty) { display: none; }
