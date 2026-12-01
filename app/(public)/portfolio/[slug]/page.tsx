@@ -82,7 +82,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
 
       <div className="flex flex-col gap-10 lg:flex-row lg:gap-16">
         {/* Main content */}
-        <div className="flex-1">
+        <div className="min-w-0 flex-1">
           {category && <Badge variant="muted" className="mb-4">{category.name}</Badge>}
           <h1 className="font-heading text-3xl font-black uppercase text-portfolio-text sm:text-4xl">
             {project.title}
@@ -110,7 +110,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
         </div>
 
         {/* Sidebar */}
-        <aside className="flex flex-col gap-6 lg:w-64">
+        <aside className="flex flex-col gap-6 lg:w-64 lg:shrink-0">
           {/* Project details */}
           <div className="rounded-2xl border border-portfolio-accent/10 bg-portfolio-charcoal p-5">
             <h2 className="mb-4 font-heading text-sm font-bold uppercase tracking-wider text-portfolio-textMuted">
